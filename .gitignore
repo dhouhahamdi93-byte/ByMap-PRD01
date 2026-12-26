@@ -1,0 +1,16 @@
+# Fichiers d'environnement et secrets (ne jamais publier)
+.env
+.env.*
+!.env.example
+
+# Dépendances et artefacts de build
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Fichiers locaux et système
+*.log
+*.local
+.DS_Store
+Thumbs.db

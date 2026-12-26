@@ -1,0 +1,135 @@
+<div class="app-shell" (keydown.escape)="closeMobileNav()">
+  @if (auth.user(); as user) {
+    @if (mobileNavOpen()) {
+      <div
+        class="sidebar-backdrop is-visible"
+        (click)="closeMobileNav()"
+        (keydown.escape)="closeMobileNav()"
+        aria-hidden="true"
+      ></div>
+    }
+
+    <aside
+      class="sidebar"
+      [class.is-open]="mobileNavOpen()"
+      aria-label="Main navigation"
+      (keydown.escape)="closeMobileNav()"
+    >
+      <a
+        class="brand-block"
+        routerLink="/queue"
+        (click)="closeMobileNav()"
+        aria-label="ByMap moderation home"
+      >
+        <span class="brand-mark">B</span>
+        <span class="brand-copy">
+          <span class="brand-name">ByMap</span>
+          <span class="brand-sub">Moderation Console</span>
+        </span>
+      </a>
+
+      <p class="nav-caption">Workspace</p>
+      <nav class="nav-list" aria-label="Workspace pages">
+        <a
+          class="nav-link"
+          routerLink="/queue"
+          routerLinkActive="active"
+          (click)="closeMobileNav()"
+        >
+          <app-icon name="inbox" [size]="18" />
+          <span>Moderation Queue</span>
+        </a>
+
+        @if (user.role === 'ADMIN') {
+          <p class="nav-caption nav-caption--admin">Administration</p>
+          <a
+            class="nav-link"
+            routerLink="/audit"
+            routerLinkActive="active"
+            (click)="closeMobileNav()"
+          >
+            <app-icon name="history" [size]="18" />
+            <span>Audit Log</span>
+          </a>
+          <a
+            class="nav-link"
+            routerLink="/statistics"
+            routerLinkActive="active"
+            (click)="closeMobileNav()"
+          >
+            <app-icon name="chart" [size]="18" />
+            <span>Statistics</span>
+          </a>
+        }
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-security">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Community safety</strong>
+          <small>Moderation actions are audited</small>
+        </div>
+      </div>
+
+      <div class="sidebar-user">
+        <span class="user-avatar">{{ user.name.slice(0, 1) }}</span>
+        <div class="sidebar-user-meta">
+          <strong>{{ user.name }}</strong>
+          <small>{{ user.email }}</small>
+        </div>
+      </div>
+      <button class="sidebar-signout" type="button" (click)="auth.logout()">
+        <app-icon name="logout" [size]="16" />
+        <span>Sign out</span>
+      </button>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            class="icon-btn mobile-nav-toggle"
+            type="button"
+            aria-label="Open navigation"
+            [attr.aria-expanded]="mobileNavOpen()"
+            (click)="toggleMobileNav()"
+          >
+            <app-icon name="menu" [size]="18" />
+          </button>
+          <div class="topbar-title-group">
+            <p class="topbar-eyebrow">ByMap · Moderation Console</p>
+            <h1>{{ pageTitle }}</h1>
+            <p class="topbar-subtitle">{{ pageSubtitle }}</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-user">
+            <div class="topbar-user-info">
+              <strong>{{ user.name }}</strong>
+              <span class="role-badge role-badge--{{ user.role.toLowerCase() }}-light">{{ user.role }}</span>
+            </div>
+            <span class="user-avatar user-avatar--light">{{ user.name.slice(0, 1) }}</span>
+          </div>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <button
+            class="btn btn-ghost btn-sm topbar-signout"
+            type="button"
+            (click)="auth.logout()"
+            aria-label="Sign out"
+            title="Sign out"
+          >
+            <app-icon name="logout" [size]="16" />
+            <span class="signout-label">Sign out</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content"><router-outlet /></main>
+    </div>
+  } @else {
+    <router-outlet />
+  }
+</div>
