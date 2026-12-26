@@ -4,6 +4,40 @@ Mini console web de modération réalisée dans le cadre du **Test de sélection
 
 Les données utilisées sont **entièrement synthétiques** et générées localement par un script de seed (villes tunisiennes : Tunis, Sfax, Sidi Bouzid). Aucune donnée personnelle réelle ni aucun accès aux systèmes de ByMap n'est nécessaire.
 
+## Project Preview
+
+A quick visual tour of the ByMap moderation console interface.
+
+### 1. Login Page
+Secure sign-in screen for authorized moderation staff, with a branded workspace overview.
+
+![Login Page](docs/screenshots/01-login.png)
+
+### 2. Moderation Queue
+Main moderation workspace listing reported publications with status, reason, city filters, and review actions.
+
+![Moderation Queue](docs/screenshots/02-moderation-queue.png)
+
+### 3. Report Details
+Detailed report view showing publication context and moderation decisions with a required justification.
+
+![Report Details](docs/screenshots/03-report-details.png)
+
+### 4. Audit Log
+Read-only audit trail recording each moderation action with actor, target, timestamp, and before/after details.
+
+![Audit Log](docs/screenshots/04-audit-log.png)
+
+### 5. Statistics Dashboard
+Analytics dashboard summarizing received/resolved reports, average processing time, and city-level activity.
+
+![Statistics Dashboard](docs/screenshots/05-statistics.png)
+
+### 6. Moderator Role Interface
+Moderator-scoped view of the console, limited to the moderation queue according to role permissions.
+
+![Moderator Role Interface](docs/screenshots/06-moderator-role.png)
+
 ## Objectifs et fonctionnalités principales
 
 - **Jeu de démonstration reproductible** : 3 villes, 10 zones, 50 utilisateurs, 200 publications et 60 signalements (20 par ville) répartis sur 30 jours, avec 4 motifs (`SPAM`, `SCAM`, `HATE_SPEECH`, `OTHER`).
